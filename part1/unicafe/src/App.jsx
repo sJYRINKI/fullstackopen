@@ -36,12 +36,15 @@ const App = () => {
     <div>
       <Header header={headers[0]}/>
       <Button onClick={() => setGood(good + 1)} text="Good" />
-      <Button onClick={() => setNeutral(neutral + 1)} text="Neutar" />
+      <Button onClick={() => setNeutral(neutral + 1)} text="Neutral" />
       <Button onClick={() => setBad(bad + 1)} text="Bad" />
       <Header header={headers[1]}/>
       <Display name={"good"} value={good} />
       <Display name={"neutral"} value={neutral} />
       <Display name={"bad"} value={bad} />
+      <Display name={"all"} value={good + bad + neutral} />
+      <Display name={"average"} value={(good - bad)/(good + bad + neutral)} />
+      <Display name={"positive"} value={good/(good + bad + neutral) * 100 + " %"} />
     </div>
   )
 }
