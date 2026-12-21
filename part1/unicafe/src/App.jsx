@@ -27,6 +27,13 @@ const Statistic = (props) => {
 }
 
 const Statistics = (props) => {
+  if (props.good===0 && props.neutral===0 && props.bad===0){
+    return (
+      <div>
+        No feedback given
+      </div>
+    )
+  }
   return (
     <div>
       <Statistic name={"good"} value={props.good} />
