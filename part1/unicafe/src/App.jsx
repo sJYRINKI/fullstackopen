@@ -18,11 +18,12 @@ const Button = (props) => (
 const StatisticLine = (props) => {
   console.log(props)
   return (
-    <div>
-      <p>
-        {props.text} {props.value}
-      </p>
-    </div>
+    
+    <tr>
+      <td>{props.text}</td>
+      <td>{props.value}</td>
+    </tr>
+
   )
 }
 
@@ -35,14 +36,16 @@ const Statistics = (props) => {
     )
   }
   return (
-    <div>
-      <StatisticLine text="good" value={props.good} />
-      <StatisticLine text="neutral" value={props.neutral} />
-      <StatisticLine text="bad" value={props.bad} />
-      <StatisticLine text="all" value={props.good + props.bad + props.neutral} />
-      <StatisticLine text="average" value={(props.good - props.bad)/(props.good + props.bad + props.neutral)} />
-      <StatisticLine text="positive" value={props.good/(props.good + props.bad + props.neutral) * 100 + " %"} />
-    </div>
+    <table>
+      <tbody>
+        <StatisticLine text="good" value={props.good} />
+        <StatisticLine text="neutral" value={props.neutral} />
+        <StatisticLine text="bad" value={props.bad} />
+        <StatisticLine text="all" value={props.good + props.bad + props.neutral} />
+        <StatisticLine text="average" value={((props.good - props.bad)/(props.good + props.bad + props.neutral)).toFixed(1)} />
+        <StatisticLine text="positive" value={(props.good/(props.good + props.bad + props.neutral) * 100).toFixed(1) + " %"} />
+      </tbody>
+    </table>
   )
 }
 
