@@ -9,7 +9,13 @@ const Header = (props) => {
   )
 }
 
-const Display = (props) => {
+const Button = (props) => (
+  <button onClick={props.onClick}>
+    {props.text}
+  </button>
+)
+
+const Statistic = (props) => {
   console.log(props)
   return (
     <div>
@@ -20,14 +26,21 @@ const Display = (props) => {
   )
 }
 
-const Button = (props) => (
-  <button onClick={props.onClick}>
-    {props.text}
-  </button>
-)
+const Statistics = (props) => {
+  return (
+    <div>
+      <Statistic name={"good"} value={props.good} />
+      <Statistic name={"neutral"} value={props.neutral} />
+      <Statistic name={"bad"} value={props.bad} />
+      <Statistic name={"all"} value={props.good + props.bad + props.neutral} />
+      <Statistic name={"average"} value={(props.good - props.bad)/(props.good + props.bad + props.neutral)} />
+      <Statistic name={"positive"} value={props.good/(props.good + props.bad + props.neutral) * 100 + " %"} />
+    </div>
+  )
+}
 
 const App = () => {
-  const headers = ["give feedback", "statistic"]
+  const headers = ["give feedback", "statistics"]
   const [good, setGood] = useState(0)
   const [neutral, setNeutral] = useState(0)
   const [bad, setBad] = useState(0)
@@ -39,12 +52,7 @@ const App = () => {
       <Button onClick={() => setNeutral(neutral + 1)} text="Neutral" />
       <Button onClick={() => setBad(bad + 1)} text="Bad" />
       <Header header={headers[1]}/>
-      <Display name={"good"} value={good} />
-      <Display name={"neutral"} value={neutral} />
-      <Display name={"bad"} value={bad} />
-      <Display name={"all"} value={good + bad + neutral} />
-      <Display name={"average"} value={(good - bad)/(good + bad + neutral)} />
-      <Display name={"positive"} value={good/(good + bad + neutral) * 100 + " %"} />
+      <Statistics good={good} neutral={neutral} bad={bad} />
     </div>
   )
 }
