@@ -1,5 +1,14 @@
 import { useState } from 'react'
 
+const Header = (props) => {
+  console.log(props)
+  return (
+    <div>
+      <h1>{props.header}</h1>
+    </div>
+  )
+}
+
 const Anecdote = (props) => {
   console.log(props)
   return (
@@ -12,6 +21,16 @@ const Anecdote = (props) => {
 
 const getRandomInt = (length) => {
   return Math.floor(Math.random() * length)
+}
+
+const indexOfMax = (arr) => {
+  let MaxIndex = 0
+  for (let i = 1; i < arr.length; i+=1) {
+    if (arr[i] > arr[MaxIndex]) {
+      MaxIndex = i
+    }
+  }
+  return MaxIndex
 }
 
 const Button = (props) => (
@@ -46,9 +65,12 @@ const App = () => {
 
   return (
     <div>
+      <Header header="Anecdote of the day"/>
       <Anecdote anecdote={anecdotes[selected]} value={votes[selected]}/>
       <Button onClick={handleVotes} text="vote" />
       <Button onClick={() => setSelected(getRandomInt(anecdotes.length))} text="next anecdote" />
+      <Header header="Anecdote with most votes"/>
+      <Anecdote anecdote={anecdotes[indexOfMax(votes)]} value={votes[indexOfMax(votes)]}/>
     </div>
   )
 }
