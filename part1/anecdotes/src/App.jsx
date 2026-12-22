@@ -4,7 +4,8 @@ const Anecdote = (props) => {
   console.log(props)
   return (
     <div>
-      <p>{props.anecdote}</p>
+      <p>{props.anecdote} </p>
+      <p>has {props.value} votes</p>
     </div>
   )
 }
@@ -30,13 +31,23 @@ const App = () => {
     'Programming without an extremely heavy use of console.log is same as if a doctor would refuse to use x-rays or blood tests when diagnosing patients.',
     'The only way to go fast, is to go well.'
   ]
-   
   const [selected, setSelected] = useState(0)
+  const [votes, setVotes] = useState(Array(anecdotes.length).fill(0))
+  
+
+  const handleVotes = () => {
+    const newVotes = [...votes]
+    newVotes[selected] += 1
+    console.log(newVotes)
+    setVotes(newVotes)
+    }
+  
   
 
   return (
     <div>
-      <Anecdote anecdote={anecdotes[selected]}/>
+      <Anecdote anecdote={anecdotes[selected]} value={votes[selected]}/>
+      <Button onClick={handleVotes} text="vote" />
       <Button onClick={() => setSelected(getRandomInt(anecdotes.length))} text="next anecdote" />
     </div>
   )
